@@ -5,14 +5,15 @@ namespace PakManBackend.Models;
  */
 public class Graph
 {
-    public Dictionary<Map.Position, List<Map.Position>> AdjacencyList { get; private set; }
+    private Dictionary<Map.Position, List<Map.Position>> adjacencyList;
+    public Dictionary<Map.Position, List<Map.Position>> AdjacencyList => adjacencyList;
 
     /**
     * Initializes a new instance of the Graph class.
     */
     public Graph()
     {
-        AdjacencyList = new Dictionary<Map.Position, List<Map.Position>>();
+        adjacencyList = new Dictionary<Map.Position, List<Map.Position>>();
     }
 
     /**
@@ -20,11 +21,11 @@ public class Graph
     */
     public void AddEdge(Map.Position from, Map.Position to)
     {
-        if (!AdjacencyList.ContainsKey(from))
+        if (!adjacencyList.ContainsKey(from))
         {
-            AdjacencyList[from] = new List<Map.Position>();
+            adjacencyList[from] = new List<Map.Position>();
         }
-        AdjacencyList[from].Add(to);
+        adjacencyList[from].Add(to);
     }
 
     /**
@@ -32,9 +33,9 @@ public class Graph
     */
     public List<Map.Position> GetNeighbors(Map.Position position)
     {
-        if (AdjacencyList.ContainsKey(position))
+        if (adjacencyList.ContainsKey(position))
         {
-            return AdjacencyList[position];
+            return adjacencyList[position];
         }
         return new List<Map.Position>();
     }
@@ -44,7 +45,7 @@ public class Graph
     */
     public bool HasEdge(Map.Position from, Map.Position to)
     {
-        return AdjacencyList.ContainsKey(from) && AdjacencyList[from].Contains(to);
+        return adjacencyList.ContainsKey(from) && adjacencyList[from].Contains(to);
     }
 
     /**
@@ -52,7 +53,7 @@ public class Graph
     */
     public void PrintGraph()
     {
-        foreach (var kvp in AdjacencyList)
+        foreach (var kvp in adjacencyList)
         {
             Console.Write(kvp.Key.ToString() + " -> ");
             Console.WriteLine(string.Join(", ", kvp.Value.Select(pos => pos.ToString())));
@@ -76,7 +77,7 @@ public class Graph
             if (current.Equals(to))
                 break;
 
-            foreach (var neighbor in AdjacencyList[current])
+            foreach (var neighbor in adjacencyList[current])
             {
                 if (!visited.Contains(neighbor))
                 {
